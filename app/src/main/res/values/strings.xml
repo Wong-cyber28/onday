@@ -54,4 +54,11 @@
     <string name="meal_dinner">Dinner</string>
     <string name="meal_late">Late night</string>
     <string name="back">Back</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_charts">Charts</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_profile">Profile</string>
+    <string name="day_expenses">Expenses: %1$s</string>
+    <string name="no_chart_data">Nothing in this month yet.</string>
+    <string name="reports_empty">No months to show yet.</string>
 </resources>

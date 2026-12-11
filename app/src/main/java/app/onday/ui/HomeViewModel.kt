@@ -44,6 +44,10 @@ class HomeViewModel(private val repository: LedgerRepository) : ViewModel() {
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUi())
 
+    fun showMonth(yearMonth: YearMonth) {
+        month.value = yearMonth
+    }
+
     fun showPreviousMonth() {
         month.value = month.value.minusMonths(1)
     }

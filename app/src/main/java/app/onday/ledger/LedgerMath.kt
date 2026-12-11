@@ -104,6 +104,16 @@ object LedgerMath {
         return sums.filterValues { it != 0L }
     }
 
+    fun incomeByCategory(entries: List<LedgerEntry>): Map<String, Long> {
+        val sums = linkedMapOf<String, Long>()
+        for (entry in entries) {
+            if (entry.kind == EntryKind.INCOME) {
+                sums[entry.categoryKey] = sums.getOrDefault(entry.categoryKey, 0L) + entry.amountKrw
+            }
+        }
+        return sums.filterValues { it != 0L }
+    }
+
     fun suggestMeal(hour: Int): Meal {
         require(hour in 0..23)
         return when (hour) {

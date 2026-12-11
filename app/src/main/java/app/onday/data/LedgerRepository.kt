@@ -21,6 +21,14 @@ class LedgerRepository(private val store: LedgerStore) {
         return store.records.map { file -> file.categories.sortedBy { it.sortOrder } }
     }
 
+    fun observeAll(): Flow<List<LedgerEntry>> {
+        return store.records.map { file -> file.entries.sortedByDescending { it.occurredAt } }
+    }
+
+    fun observeBudgets(): Flow<Map<String, Long>> {
+        return store.records.map { file -> file.budgets }
+    }
+
     fun observeBudget(yearMonth: String): Flow<Long?> {
         return store.records.map { file -> file.budgets[yearMonth] }
     }

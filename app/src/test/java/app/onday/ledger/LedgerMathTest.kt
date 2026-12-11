@@ -83,6 +83,16 @@ class LedgerMathTest {
     }
 
     @Test
+    fun incomeIsGroupedApartFromSpending() {
+        val entries = listOf(
+            LedgerEntry("pay", EntryKind.INCOME, 400_000, Pocket.CARD, categoryKey = "allowance"),
+            expense("lunch", 8_000, Pocket.CARD),
+        )
+        assertEquals(mapOf("allowance" to 400_000L), LedgerMath.incomeByCategory(entries))
+        assertEquals(mapOf("food" to 8_000L), LedgerMath.expenseByCategory(entries))
+    }
+
+    @Test
     fun mealFollowsTheHourAndCanBeOverriddenByTheCaller() {
         assertEquals(Meal.BREAKFAST, LedgerMath.suggestMeal(8))
         assertEquals(Meal.LUNCH, LedgerMath.suggestMeal(12))

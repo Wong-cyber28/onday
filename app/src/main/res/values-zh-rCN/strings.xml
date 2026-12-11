@@ -54,4 +54,11 @@
     <string name="meal_dinner">晚餐</string>
     <string name="meal_late">夜宵</string>
     <string name="back">返回</string>
+    <string name="nav_home">首页</string>
+    <string name="nav_charts">图表</string>
+    <string name="nav_reports">报表</string>
+    <string name="nav_profile">我的</string>
+    <string name="day_expenses">支出 %1$s</string>
+    <string name="no_chart_data">这个月还没有数。</string>
+    <string name="reports_empty">还没有可以汇总的月份。</string>
 </resources>
