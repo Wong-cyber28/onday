@@ -1,0 +1,16 @@
+---
+description: How to change Onday one slice at a time
+alwaysApply: true
+---
+
+# Onday
+
+Follow AGENTS.md. One slice per change. State the behavior and the done check before editing.
+
+Money, dates, budgets, refunds, and duplicate notifications need a failing test first, then the code. Run `.\gradlew.bat test` before the slice is done.
+
+Store KRW as a positive integer. Refunds reduce expenses. Card-to-cash is a transfer, not spending. The same notification key is recorded once. Do not use floating-point for money.
+
+Keep the ledger on the device. Do not add accounts, uploads, SMS reading, Kakao access, or bank login. A future notification listener may read 하나Pay only and must drop every other notification without saving it.
+
+Do not copy another app's name, icon, or marketing text. Do not commit `local.properties`, build outputs, or apk files.
